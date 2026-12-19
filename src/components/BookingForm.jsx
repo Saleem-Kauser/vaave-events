@@ -91,6 +91,27 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
     setConfirmation(bookingRecord);
     setErrors({});
     setFormData({ name: '', email: '', phone: '', tickets: 1 });
+
+    const formattedDate = new Date(event.date).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+
+    const whatsAppMessage = [
+      `Hello, I'd like to confirm my registration enquiry on Vaave Events:`,
+      `Enquiry ID: ${bookingId}`,
+      `Event: ${event.title}`,
+      `Date: ${formattedDate}`,
+      `Venue: ${event.venue}`,
+      `Name: ${bookingRecord.name}`,
+      `Email: ${bookingRecord.email}`,
+      `Phone: ${bookingRecord.phone}`,
+      `Tickets: ${bookingRecord.tickets}`,
+      `Estimated Total: ${totalAmount === 0 ? 'Free' : `₹${totalAmount.toLocaleString('en-IN')}`}`,
+    ].join('\n');
+
+    window.open(buildWhatsAppUrl(whatsAppMessage), '_blank', 'noopener,noreferrer');
   };
 
   if (confirmation) {

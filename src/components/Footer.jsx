@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/config';
 import '../styles/Footer.css';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function Footer() {
   return (
     <footer className="footer">
@@ -30,7 +32,7 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Demo corporate booking platform.
+          © {CURRENT_YEAR} {SITE_CONFIG.brandName}.
         </div>
       </div>
     </footer>

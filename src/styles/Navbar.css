@@ -104,4 +104,14 @@
     width: 100%;
     text-align: center;
   }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.25rem;
+  }
 }

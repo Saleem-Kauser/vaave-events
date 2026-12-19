@@ -6,6 +6,7 @@
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
 }
 
 .event-card:hover {
@@ -94,4 +95,9 @@
 
 .event-card-btn:hover {
   background-color: var(--purple-700);
+}
+
+.event-card-link {
+  display: flex;
+  height: 100%;
 }

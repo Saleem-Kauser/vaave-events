@@ -40,3 +40,9 @@
   font-size: 0.85rem;
   color: var(--grey-500);
 }
+
+@media (max-width: 768px) {
+  .footer {
+    padding-bottom: 5rem;
+  }
+}
