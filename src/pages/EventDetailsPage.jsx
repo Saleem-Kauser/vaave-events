@@ -1,11 +1,17 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EVENTS } from '../data/events';
 import { buildWhatsAppUrl } from '../data/config';
+import BookingForm from '../components/BookingForm';
 import '../styles/EventDetailsPage.css';
 
 function EventDetailsPage() {
   const { id } = useParams();
   const event = EVENTS.find((item) => item.id === id);
+
+  const [bookedSeatsMap, setBookedSeatsMap] = useState(() =>
+    JSON.parse(localStorage.getItem('vaave_booked_seats') || '{}')
+  );
 
   if (!event) {
     return (
@@ -18,6 +24,18 @@ function EventDetailsPage() {
       </div>
     );
   }
+
+  const alreadyBooked = bookedSeatsMap[event.id] || 0;
+  const availableSeats = Math.max(event.availableSeats - alreadyBooked, 0);
+
+  const handleBookingComplete = (ticketsBooked) => {
+    const updatedMap = {
+      ...bookedSeatsMap,
+      [event.id]: alreadyBooked + ticketsBooked,
+    };
+    setBookedSeatsMap(updatedMap);
+    localStorage.setItem('vaave_booked_seats', JSON.stringify(updatedMap));
+  };
 
   const formattedDate = new Date(event.date).toLocaleDateString('en-IN', {
     weekday: 'long',
@@ -124,8 +142,8 @@ function EventDetailsPage() {
           </div>
           <p className="sidebar-price-note">per participant</p>
 
-          <span className={`seat-badge ${event.availableSeats <= 20 ? 'low' : ''}`}>
-            {event.availableSeats} of {event.totalSeats} seats available
+          <span className={`seat-badge ${availableSeats <= 20 ? 'low' : ''}`}>
+            {availableSeats} of {event.totalSeats} seats available
           </span>
 
           <ul className="sidebar-info-list">
@@ -134,7 +152,11 @@ function EventDetailsPage() {
             <li><strong>Location:</strong> {event.location}</li>
           </ul>
 
-          {/* BookingForm component goes right here in Phase 5 */}
+          <BookingForm
+            event={event}
+            availableSeats={availableSeats}
+            onBookingComplete={handleBookingComplete}
+          />
 
           <a
             href={buildWhatsAppUrl(quickWhatsAppMsg)}

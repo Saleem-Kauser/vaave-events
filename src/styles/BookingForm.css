@@ -1,0 +1,147 @@
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--navy-900);
+  background-color: var(--white);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--purple-600);
+  border-color: var(--purple-600);
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: var(--danger);
+}
+
+.booking-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  background-color: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.booking-total-row strong {
+  color: var(--purple-600);
+  font-size: 1.05rem;
+}
+
+.booking-submit-btn {
+  width: 100%;
+  background-color: var(--purple-600);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.booking-submit-btn:hover {
+  background-color: var(--purple-700);
+}
+
+.booking-submit-btn:disabled {
+  background-color: var(--grey-500);
+  cursor: not-allowed;
+}
+
+/* Confirmation Card */
+.confirmation-card {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.confirmation-card h3 {
+  color: #166534;
+  font-size: 1.05rem;
+}
+
+.confirmation-id {
+  font-family: monospace;
+  font-size: 0.88rem;
+  background-color: var(--white);
+  border: 1px solid #bbf7d0;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  color: var(--navy-900);
+  display: inline-block;
+}
+
+.confirmation-meta {
+  font-size: 0.88rem;
+  color: var(--navy-800);
+  line-height: 1.5;
+}
+
+.book-another-btn {
+  background: none;
+  border: 1px solid var(--navy-700);
+  color: var(--navy-800);
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+.book-another-btn:hover {
+  background-color: var(--grey-100);
+}
+
+.form-field input.input-error,
+.form-field textarea.input-error {
+  border-color: var(--danger);
+  background-color: #fef2f2;
+}
+
+.form-field input.input-error:focus,
+.form-field textarea.input-error:focus {
+  outline: 2px solid var(--danger);
+  border-color: var(--danger);
+}
+
+.form-error-banner {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
