@@ -99,38 +99,62 @@ function EventDetailsPage() {
           <section className="details-section">
             <h2>Speakers</h2>
             <div className="speakers-grid">
-              {event.speakers.map((speaker) => (
-                <div key={speaker.name} className="speaker-card">
-                  <div className="speaker-name">{speaker.name}</div>
-                  <div className="speaker-role">{speaker.role}</div>
-                </div>
-              ))}
+              {event.speakers.map((speaker) => {
+                const initials = speaker.name
+                  .split(' ')
+                  .map((part) => part[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase();
+
+                return (
+                  <div key={speaker.name} className="speaker-card">
+                    <div className="speaker-avatar" aria-hidden="true">
+                      {initials}
+                    </div>
+                    <div>
+                      <div className="speaker-name">{speaker.name}</div>
+                      <div className="speaker-role">{speaker.role}</div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
           <section className="details-section">
-            <h2>Venue &amp; Directions</h2>
-            <p>
-              <strong>{event.venue}</strong>
-              <br />
-              {event.venueAddress}
-            </p>
-            <iframe
-              title={`Map for ${event.venue}`}
-              src={event.mapEmbedUrl}
-              className="map-frame"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            {event.venueAddress !== 'Online Event' && (
-              <a
-                href={directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="directions-btn"
-              >
-                Get Directions on Google Maps ↗
-              </a>
+            <h2>{event.location === 'Online' ? 'Session Access' : 'Venue & Directions'}</h2>
+            {event.location === 'Online' ? (
+              <div className="online-event-box">
+                <h3>Live Online Session (Zoom)</h3>
+                <p>
+                  This is a virtual event—no travel required. Submit your booking
+                  enquiry and confirm on WhatsApp to receive the joining link.
+                </p>
+              </div>
+            ) : (
+              <>
+                <p>
+                  <strong>{event.venue}</strong>
+                  <br />
+                  {event.venueAddress}
+                </p>
+                <iframe
+                  title={`Map for ${event.venue}`}
+                  src={event.mapEmbedUrl}
+                  className="map-frame"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="directions-btn"
+                >
+                  Get Directions on Google Maps ↗
+                </a>
+              </>
             )}
           </section>
         </div>

@@ -17,6 +17,8 @@ A responsive corporate event discovery and booking platform built with **React**
 ## Note on Demo Data
 Event listings, speaker profiles, and organizer contact details (phone number, email, and office address) use placeholder/mock data stored in `src/data/events.js` and `src/data/config.js` for demonstration purposes.
 
+- Seat availability updates and submitted booking enquiries are stored locally in the browser using `localStorage`, so each visitor sees their own browser state.
+
 ## Tech Stack
 - React & Vite
 - React Router DOM

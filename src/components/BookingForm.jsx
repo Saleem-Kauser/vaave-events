@@ -94,28 +94,41 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
   };
 
   if (confirmation) {
+    const formattedDate = new Date(event.date).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+
     const whatsAppMessage = [
-      `Hello, I just registered on Vaave Events!`,
-      `Booking ID: ${confirmation.bookingId}`,
+      `Hello, I'd like to confirm my registration enquiry on Vaave Events:`,
+      `Enquiry ID: ${confirmation.bookingId}`,
       `Event: ${confirmation.eventTitle}`,
+      `Date: ${formattedDate}`,
+      `Venue: ${event.venue}`,
       `Name: ${confirmation.name}`,
       `Email: ${confirmation.email}`,
       `Phone: ${confirmation.phone}`,
       `Tickets: ${confirmation.tickets}`,
-      `Total: ${confirmation.totalAmount === 0 ? 'Free' : `₹${confirmation.totalAmount.toLocaleString('en-IN')}`}`,
+      `Estimated Total: ${confirmation.totalAmount === 0 ? 'Free' : `₹${confirmation.totalAmount.toLocaleString('en-IN')}`}`,
     ].join('\n');
 
     return (
       <div className="confirmation-card">
-        <h3>Booking Confirmed!</h3>
+        <h3>Registration Enquiry Received!</h3>
         <div>
           <span className="confirmation-id">{confirmation.bookingId}</span>
         </div>
         <p className="confirmation-meta">
-          Thank you, <strong>{confirmation.name}</strong>! Your{' '}
+          Thanks, <strong>{confirmation.name}</strong>! Your enquiry for{' '}
           <strong>{confirmation.tickets}</strong>{' '}
-          {confirmation.tickets === 1 ? 'ticket is' : 'tickets are'} reserved for{' '}
-          <strong>{confirmation.eventTitle}</strong>.
+          {confirmation.tickets === 1 ? 'seat' : 'seats'} is saved in this demo.
+          <br />
+          <strong>Event:</strong> {confirmation.eventTitle}
+          <br />
+          <strong>Date:</strong> {formattedDate} · {event.time}
+          <br />
+          <strong>Venue:</strong> {event.venue}
         </p>
 
         <a
@@ -124,7 +137,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
           rel="noopener noreferrer"
           className="whatsapp-link-btn"
         >
-          Send Booking via WhatsApp
+          Confirm via WhatsApp →
         </a>
 
         <button
@@ -132,7 +145,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
           className="book-another-btn"
           onClick={() => setConfirmation(null)}
         >
-          Book More Tickets
+          Submit Another Enquiry
         </button>
       </div>
     );
@@ -214,7 +227,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
       </div>
 
       <div className="booking-total-row">
-        <span>Total Payable</span>
+        <span>Estimated Total</span>
         <strong>
           {totalCost === 0 ? 'Free' : `₹${totalCost.toLocaleString('en-IN')}`}
         </strong>
@@ -232,7 +245,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
         className="booking-submit-btn"
         disabled={availableSeats === 0}
       >
-        {availableSeats === 0 ? 'Sold Out' : 'Confirm Registration'}
+        {availableSeats === 0 ? 'Sold Out' : 'Submit Booking Enquiry'}
       </button>
     </form>
   );

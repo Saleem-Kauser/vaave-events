@@ -76,10 +76,10 @@ function ContactPage() {
 
           {submitted ? (
             <div className="confirmation-card">
-              <h3>Enquiry Received!</h3>
+              <h3>Enquiry Ready to Send!</h3>
               <p className="confirmation-meta">
-                Thanks, <strong>{enquiry.name}</strong>. Our team will follow up at{' '}
-                <strong>{enquiry.email}</strong> shortly.
+                Thanks, <strong>{enquiry.name}</strong>. Because this is a frontend demo,
+                no email is sent automatically—click below to send your message directly via WhatsApp.
               </p>
               <a
                 href={buildWhatsAppUrl(whatsAppMsg)}

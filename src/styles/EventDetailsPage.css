@@ -251,3 +251,38 @@
     position: static;
   }
 }
+
+.speaker-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.speaker-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--purple-600);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.online-event-box {
+  background-color: var(--purple-100);
+  border: 1px solid #ddd6fe;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 0.75rem;
+  color: var(--navy-900);
+}
+
+.online-event-box h3 {
+  font-size: 1.05rem;
+  color: var(--purple-700);
+  margin-bottom: 0.35rem;
+}
