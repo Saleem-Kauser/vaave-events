@@ -1,8 +1,10 @@
 /* Hero Section */
 .hero {
-  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 65%, #312e81 100%);
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.82) 60%, rgba(49, 46, 129, 0.82) 100%),
+    url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80') center / cover no-repeat;
   color: var(--white);
-  padding: 5rem 0;
+  padding: 5.5rem 0;
   text-align: center;
 }
 

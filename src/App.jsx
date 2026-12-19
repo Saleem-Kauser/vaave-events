@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import EventsPage from './pages/EventsPage';
 import EventDetailsPage from './pages/EventDetailsPage';
 import ContactPage from './pages/ContactPage';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 function NotFoundPage() {
   return (
@@ -34,6 +35,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </BrowserRouter>
   );
 }
