@@ -4,6 +4,24 @@ import '../styles/BookingForm.css';
 
 const FIELD_ORDER = ['name', 'email', 'phone', 'tickets'];
 
+function buildBookingMessage(record, event) {
+  const formattedDate = new Date(event.date).toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric',
+  });
+  return [
+    `Hello, I'd like to confirm my registration enquiry on Vaave Events:`,
+    `Enquiry ID: ${record.bookingId}`,
+    `Event: ${record.eventTitle}`,
+    `Date: ${formattedDate}`,
+    `Venue: ${event.venue}`,
+    `Name: ${record.name}`,
+    `Email: ${record.email}`,
+    `Phone: ${record.phone}`,
+    `Tickets: ${record.tickets}`,
+    `Estimated Total: ${record.totalAmount === 0 ? 'Free' : `₹${record.totalAmount.toLocaleString('en-IN')}`}`,
+  ].join('\n');
+}
+
 function BookingForm({ event, availableSeats, onBookingComplete }) {
   const [formData, setFormData] = useState({
     name: '',
@@ -45,7 +63,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
     if (cleanPhone.length !== 10) {
       newErrors.phone = 'Please enter a valid 10-digit phone number.';
     }
-    if (formData.tickets < 1 || formData.tickets > availableSeats) {
+    if (!Number.isInteger(formData.tickets) || formData.tickets < 1 || formData.tickets > availableSeats) {
       newErrors.tickets = `Choose between 1 and ${availableSeats} tickets.`;
     }
     return newErrors;
@@ -84,34 +102,12 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
       createdAt: new Date().toISOString(),
     };
 
-    const existing = JSON.parse(localStorage.getItem('vaave_bookings') || '[]');
-    localStorage.setItem('vaave_bookings', JSON.stringify([...existing, bookingRecord]));
-
     onBookingComplete(formData.tickets);
     setConfirmation(bookingRecord);
     setErrors({});
     setFormData({ name: '', email: '', phone: '', tickets: 1 });
 
-    const formattedDate = new Date(event.date).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    });
-
-    const whatsAppMessage = [
-      `Hello, I'd like to confirm my registration enquiry on Vaave Events:`,
-      `Enquiry ID: ${bookingId}`,
-      `Event: ${event.title}`,
-      `Date: ${formattedDate}`,
-      `Venue: ${event.venue}`,
-      `Name: ${bookingRecord.name}`,
-      `Email: ${bookingRecord.email}`,
-      `Phone: ${bookingRecord.phone}`,
-      `Tickets: ${bookingRecord.tickets}`,
-      `Estimated Total: ${totalAmount === 0 ? 'Free' : `₹${totalAmount.toLocaleString('en-IN')}`}`,
-    ].join('\n');
-
-    window.open(buildWhatsAppUrl(whatsAppMessage), '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsAppUrl(buildBookingMessage(bookingRecord, event)), '_blank', 'noopener,noreferrer');
   };
 
   if (confirmation) {
@@ -121,18 +117,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
       year: 'numeric',
     });
 
-    const whatsAppMessage = [
-      `Hello, I'd like to confirm my registration enquiry on Vaave Events:`,
-      `Enquiry ID: ${confirmation.bookingId}`,
-      `Event: ${confirmation.eventTitle}`,
-      `Date: ${formattedDate}`,
-      `Venue: ${event.venue}`,
-      `Name: ${confirmation.name}`,
-      `Email: ${confirmation.email}`,
-      `Phone: ${confirmation.phone}`,
-      `Tickets: ${confirmation.tickets}`,
-      `Estimated Total: ${confirmation.totalAmount === 0 ? 'Free' : `₹${confirmation.totalAmount.toLocaleString('en-IN')}`}`,
-    ].join('\n');
+    const whatsAppMessage = buildBookingMessage(confirmation, event);
 
     return (
       <div className="confirmation-card">

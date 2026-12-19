@@ -4,13 +4,14 @@ import { EVENTS } from '../data/events';
 import { buildWhatsAppUrl } from '../data/config';
 import BookingForm from '../components/BookingForm';
 import '../styles/EventDetailsPage.css';
+import { safeParse } from '../utils/storage';
 
 function EventDetailsPage() {
   const { id } = useParams();
   const event = EVENTS.find((item) => item.id === id);
 
   const [bookedSeatsMap, setBookedSeatsMap] = useState(() =>
-    JSON.parse(localStorage.getItem('vaave_booked_seats') || '{}')
+    safeParse('vaave_booked_seats', {})
   );
 
   if (!event) {
@@ -34,7 +35,11 @@ function EventDetailsPage() {
       [event.id]: alreadyBooked + ticketsBooked,
     };
     setBookedSeatsMap(updatedMap);
-    localStorage.setItem('vaave_booked_seats', JSON.stringify(updatedMap));
+    try {
+      localStorage.setItem('vaave_booked_seats', JSON.stringify(updatedMap));
+    } catch {
+      // Storage is full or blocked (e.g. private mode). Seats still update on screen for this visit.
+    }
   };
 
   const formattedDate = new Date(event.date).toLocaleDateString('en-IN', {

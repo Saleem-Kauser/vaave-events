@@ -41,11 +41,11 @@ function ContactPage() {
             </li>
             <li>
               <strong>Phone</strong>
-              {SITE_CONFIG.displayPhone}
+              <a href={`tel:${SITE_CONFIG.displayPhone.replace(/\s/g, '')}`}>{SITE_CONFIG.displayPhone}</a>
             </li>
             <li>
               <strong>Email</strong>
-              {SITE_CONFIG.email}
+              <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
             </li>
             <li>
               <strong>Office Hours</strong>
@@ -108,6 +108,7 @@ function ContactPage() {
                   id="contact-name"
                   type="text"
                   required
+                  maxLength={80}
                   placeholder="Your name"
                   value={enquiry.name}
                   onChange={(e) => setEnquiry({ ...enquiry, name: e.target.value })}
@@ -120,6 +121,7 @@ function ContactPage() {
                   id="contact-email"
                   type="email"
                   required
+                  maxLength={80}
                   placeholder="you@example.com"
                   value={enquiry.email}
                   onChange={(e) => setEnquiry({ ...enquiry, email: e.target.value })}
@@ -132,10 +134,12 @@ function ContactPage() {
                   id="contact-message"
                   rows="5"
                   required
+                  maxLength={500}
                   placeholder="How can we help you?"
                   value={enquiry.message}
                   onChange={(e) => setEnquiry({ ...enquiry, message: e.target.value })}
                 />
+                <small>{enquiry.message.length}/500</small>  
               </div>
 
               <button type="submit" className="booking-submit-btn">
