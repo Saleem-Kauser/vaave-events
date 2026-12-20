@@ -8,6 +8,7 @@ import EventsPage from './pages/EventsPage';
 import EventDetailsPage from './pages/EventDetailsPage';
 import ContactPage from './pages/ContactPage';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import BackToTop from './components/BackToTop';
 
 function NotFoundPage() {
   return (
@@ -38,6 +39,7 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <BackToTop />
     </BrowserRouter>
   );
 }

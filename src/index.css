@@ -67,6 +67,28 @@ textarea {
   }
 }
 
+/* Back to top */
+.back-to-top {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--navy-900);
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+  background-color: var(--purple-600);
+}
+
 /* Keyboard focus visibility */
 a:focus-visible,
 button:focus-visible,

@@ -6,6 +6,10 @@ import BookingForm from '../components/BookingForm';
 import '../styles/EventDetailsPage.css';
 import { safeParse } from '../utils/storage';
 import { handleImageError } from '../utils/images';
+import { getEventRange, isPastEvent } from '../utils/eventTime';
+import { downloadIcs, googleCalendarUrl } from '../utils/calendar';
+import Countdown from '../components/Countdown';
+import ShareButton from '../components/ShareButton';
 
 function EventDetailsPage() {
   const { id } = useParams();
@@ -54,7 +58,13 @@ function EventDetailsPage() {
     event.venueAddress
   )}`;
 
-  const quickWhatsAppMsg = `Hello, I have a question about the event "${event.title}" scheduled on ${formattedDate}.`;
+  const isPast = isPastEvent(event);
+  const isSoldOut = !isPast && availableSeats <= 0;
+  const bookingClosed = isPast || isSoldOut;
+
+  const quickWhatsAppMsg = isSoldOut
+    ? `Hello, "${event.title}" on ${formattedDate} shows as sold out. Could you add me to the waitlist?`
+    : `Hello, I have a question about the event "${event.title}" scheduled on ${formattedDate}.`;
 
   return (
     <div>
@@ -72,6 +82,14 @@ function EventDetailsPage() {
             <span>{formattedDate}</span>
             <span>{event.time}</span>
             <span>{event.location}</span>
+          </div>
+
+          <div className="details-actions">
+            {!isPast && <Countdown target={getEventRange(event).start} />}
+            <ShareButton
+              title={event.title}
+              text={`${event.title} on ${formattedDate} — ${event.location}`}
+            />
           </div>
         </div>
       </section>
@@ -173,9 +191,15 @@ function EventDetailsPage() {
           </div>
           <p className="sidebar-price-note">per participant</p>
 
-          <span className={`seat-badge ${availableSeats <= 20 ? 'low' : ''}`}>
-            {availableSeats} of {event.totalSeats} seats available
-          </span>
+          {bookingClosed ? (
+            <span className="seat-badge closed">
+              {isPast ? 'Event completed' : 'Sold out'}
+            </span>
+          ) : (
+            <span className={`seat-badge ${availableSeats <= 20 ? 'low' : ''}`}>
+              {availableSeats} of {event.totalSeats} seats available
+            </span>
+          )}
 
           <ul className="sidebar-info-list">
             <li><strong>Date:</strong> {formattedDate}</li>
@@ -198,11 +222,43 @@ function EventDetailsPage() {
             )}
           </ul>
 
-          <BookingForm
-            event={event}
-            availableSeats={availableSeats}
-            onBookingComplete={handleBookingComplete}
-          />
+          {bookingClosed ? (
+            <div className="booking-closed">
+              <strong>{isPast ? 'Registration closed' : 'This event is sold out'}</strong>
+              <p>
+                {isPast
+                  ? 'This event has already taken place. Browse our upcoming events to find your next session.'
+                  : 'All seats have been booked. Message the organizer to join the waitlist.'}
+              </p>
+              {isPast && (
+                <Link to="/events" className="directions-btn">
+                  View Upcoming Events
+                </Link>
+              )}
+            </div>
+          ) : (
+            <BookingForm
+              event={event}
+              availableSeats={availableSeats}
+              onBookingComplete={handleBookingComplete}
+            />
+          )}
+
+          {!isPast && (
+            <div className="calendar-actions">
+              <a
+                href={googleCalendarUrl(event)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="calendar-btn"
+              >
+                + Google Calendar
+              </a>
+              <button type="button" className="calendar-btn" onClick={() => downloadIcs(event)}>
+                Download .ics
+              </button>
+            </div>
+          )}
 
           <a
             href={buildWhatsAppUrl(quickWhatsAppMsg, event.organizer?.whatsappNumber)}
@@ -210,7 +266,7 @@ function EventDetailsPage() {
             rel="noopener noreferrer"
             className="whatsapp-link-btn"
           >
-            Enquire on WhatsApp
+            {isSoldOut ? 'Join Waitlist on WhatsApp' : 'Enquire on WhatsApp'}
           </a>
         </aside>
       </div>

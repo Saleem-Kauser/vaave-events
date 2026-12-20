@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { CATEGORIES, EVENTS, TESTIMONIALS } from '../data/events';
 import EventCard from '../components/EventCard';
+import Countdown from '../components/Countdown';
+import { getEventRange, getNextEventInfo } from '../utils/eventTime';
 import '../styles/HomePage.css';
 
 function HomePage() {
   const featuredEvents = EVENTS.filter((event) => event.featured);
+  const { event: nextEvent, sameTimeCount } = getNextEventInfo(EVENTS);
   const categoryList = CATEGORIES.filter((cat) => cat !== 'All');
 
   return (
@@ -26,6 +29,21 @@ function HomePage() {
               Talk to Organizers
             </Link>
           </div>
+
+          {nextEvent && (
+            <div className="hero-next-wrap">
+              <Link to={`/events/${nextEvent.id}`} className="hero-next-event">
+                <span className="hero-next-label">Next up: {nextEvent.title}</span>
+                <Countdown target={getEventRange(nextEvent).start} />
+              </Link>
+              {sameTimeCount > 0 && (
+                <Link to={`/events?date=${nextEvent.date}`} className="hero-next-more">
+                  +{sameTimeCount} other {sameTimeCount === 1 ? 'event' : 'events'} starting at
+                  the same time →
+                </Link>
+              )}
+            </div>
+          )}
         </div>
       </section>
 

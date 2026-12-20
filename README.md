@@ -14,6 +14,7 @@ A responsive corporate event discovery and booking platform built with **React**
 - **WhatsApp Integration:** Pre-filled click-to-chat links for general enquiries and booking enquiries, routed to each event's own organizer, plus a floating WhatsApp button on every page.
 - **Google Maps Integration:** Embedded venue maps and direct **Get Directions** links. Online events show session access details instead of a map.
 - **Contact Page:** Organizer details, office map, and an enquiry form that continues on WhatsApp.
+- **Event Status & Extras:** Seats-left and sold-out badges, completed-event labels (booking closes automatically), live countdown timers, Add to Google Calendar / `.ics` download, native Share button, and a back-to-top button.
 - **Responsive & Accessible:** Mobile-first layout, scroll-triggered fade-in animations, scroll-to-top on navigation, 404 page, image fallbacks, keyboard focus styles, and reduced-motion support.
 
 ## Note on Demo Data

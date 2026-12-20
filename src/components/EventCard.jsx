@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { handleImageError } from '../utils/images';
+import { getAvailableSeats } from '../utils/seats';
+import { getEventStatus } from '../utils/eventTime';
 import '../styles/EventCard.css';
 
 function EventCard({ event }) {
@@ -8,6 +10,8 @@ function EventCard({ event }) {
     month: 'short',
     year: 'numeric',
   });
+
+  const status = getEventStatus(event, getAvailableSeats(event));
 
   return (
     <Link to={`/events/${event.id}`} className="event-card-link">
@@ -21,6 +25,9 @@ function EventCard({ event }) {
             onError={handleImageError}
           />
           <span className="event-card-badge">{event.category}</span>
+          {status && (
+            <span className={`event-card-status ${status.type}`}>{status.label}</span>
+          )}
         </div>
 
         <div className="event-card-body">
