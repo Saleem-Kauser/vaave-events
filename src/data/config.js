@@ -13,6 +13,6 @@ export const SITE_CONFIG = {
 };
 
 // Reusable helper so every WhatsApp button builds a clean, safe URL
-export function buildWhatsAppUrl(message) {
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppUrl(message, phone = SITE_CONFIG.whatsappNumber) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

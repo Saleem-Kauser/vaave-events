@@ -186,6 +186,12 @@ function EventDetailsPage() {
             <li><strong>Date:</strong> {formattedDate}</li>
             <li><strong>Time:</strong> {event.time}</li>
             <li><strong>Location:</strong> {event.location}</li>
+            {event.organizer && (
+              <>
+                <li><strong>Organizer:</strong> {event.organizer.name}</li>
+                <li><strong>Contact:</strong> {event.organizer.displayPhone}</li>
+              </>
+            )}
           </ul>
 
           <BookingForm
@@ -195,7 +201,7 @@ function EventDetailsPage() {
           />
 
           <a
-            href={buildWhatsAppUrl(quickWhatsAppMsg)}
+            href={buildWhatsAppUrl(quickWhatsAppMsg, event.organizer?.whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             className="whatsapp-link-btn"

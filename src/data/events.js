@@ -38,6 +38,12 @@ export const EVENTS = [
     ],
     mapEmbedUrl:
       'https://www.google.com/maps?q=IIT+Madras+Research+Park+Chennai&output=embed',
+    organizer: {
+      name: 'IIT Madras Research Park',
+      whatsappNumber: '919000000001',
+      displayPhone: '+91 90000 00001',
+      email: 'events@iitm-rp-demo.com',
+    },
   },
   {
     id: 'chennai-founders-summit-2026',
@@ -67,6 +73,12 @@ export const EVENTS = [
     ],
     mapEmbedUrl:
       'https://www.google.com/maps?q=ITC+Grand+Chola+Chennai&output=embed',
+    organizer: {
+      name: 'Marina Founders Collective',
+      whatsappNumber: '919000000006',
+      displayPhone: '+91 90000 00006',
+      email: 'summit@marinafounders-demo.com',
+    },
   },
   {
     id: 'enterprise-cybersecurity-seminar',
@@ -94,6 +106,12 @@ export const EVENTS = [
     ],
     mapEmbedUrl:
       'https://www.google.com/maps?q=World+Trade+Center+Bengaluru&output=embed',
+    organizer: {
+      name: 'World Trade Center Bengaluru',
+      whatsappNumber: '919000000002',
+      displayPhone: '+91 90000 00002',
+      email: 'events@wtc-blr-demo.com',
+    },
   },
   {
     id: 'product-strategy-webinar',
@@ -121,6 +139,12 @@ export const EVENTS = [
     ],
     mapEmbedUrl:
       'https://www.google.com/maps?q=Chennai+Tamil+Nadu&output=embed',
+    organizer: {
+      name: 'ProductPulse Collective',
+      whatsappNumber: '919000000004',
+      displayPhone: '+91 90000 00004',
+      email: 'webinars@productpulse-demo.com',
+    },
   },
   {
     id: 'agile-leadership-training',
@@ -148,6 +172,12 @@ export const EVENTS = [
     ],
     mapEmbedUrl:
       'https://www.google.com/maps?q=T-Hub+Hyderabad&output=embed',
+    organizer: {
+      name: 'T-Hub Hyderabad',
+      whatsappNumber: '919000000003',
+      displayPhone: '+91 90000 00003',
+      email: 'programs@thub-demo.com',
+    },
   },
   {
     id: 'tech-leaders-networking-night',
@@ -175,6 +205,12 @@ export const EVENTS = [
     ],
     mapEmbedUrl:
       'https://www.google.com/maps?q=The+Park+Hotel+Anna+Salai+Chennai&output=embed',
+    organizer: {
+      name: 'Chennai Tech Forum',
+      whatsappNumber: '919000000005',
+      displayPhone: '+91 90000 00005',
+      email: 'connect@chennaitech-demo.com',
+    },
   },
 ];
 

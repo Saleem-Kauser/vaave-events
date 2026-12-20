@@ -107,7 +107,14 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
     setErrors({});
     setFormData({ name: '', email: '', phone: '', tickets: 1 });
 
-    window.open(buildWhatsAppUrl(buildBookingMessage(bookingRecord, event)), '_blank', 'noopener,noreferrer');
+    window.open(
+      buildWhatsAppUrl(
+        buildBookingMessage(bookingRecord, event),
+        event.organizer?.whatsappNumber
+      ),
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   if (confirmation) {
@@ -138,7 +145,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
         </p>
 
         <a
-          href={buildWhatsAppUrl(whatsAppMessage)}
+          href={buildWhatsAppUrl(whatsAppMessage, event.organizer?.whatsappNumber)}
           target="_blank"
           rel="noopener noreferrer"
           className="whatsapp-link-btn"
