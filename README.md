@@ -4,17 +4,17 @@ A responsive corporate event discovery and booking platform built with **React**
 
 ## Live Demo
 - **Deployed Site:** https://vaave-events.vercel.app/
-- **GitHub Repository:** <add your repository link here>
+- **GitHub Repository:** https://github.com/Saleem-Kauser/vaave-events.git
 
 ## Features
 - **Home Page:** Hero banner, popular categories, featured events, highlights, and participant testimonials.
-- **Events Listing & Filtering:** Live search and multi-criteria filtering by keyword, category, location, date, and ticket price.
+- **Events Listing & Filtering:** Live search and multi-criteria filtering by keyword, category, location, date, and ticket price, with sorting (date / price), removable filter chips, and filters stored in the URL so filtered views can be shared.
 - **Event Details:** Dynamic route (`/events/:id`) displaying event description, schedule timeline, speakers, venue map, and seat availability.
 - **Booking & Confirmation:** Client-side validated registration form with scroll-to-error focus and `crypto.randomUUID()` enquiry ID generation. On submit, WhatsApp opens automatically with the participant and event details pre-filled, and a confirmation screen with a fallback WhatsApp button is shown.
-- **WhatsApp Integration:** Pre-filled click-to-chat links for general enquiries and booking enquiries, plus a floating WhatsApp button on every page.
+- **WhatsApp Integration:** Pre-filled click-to-chat links for general enquiries and booking enquiries, routed to each event's own organizer, plus a floating WhatsApp button on every page.
 - **Google Maps Integration:** Embedded venue maps and direct **Get Directions** links. Online events show session access details instead of a map.
 - **Contact Page:** Organizer details, office map, and an enquiry form that continues on WhatsApp.
-- **Responsive & Accessible:** Mobile-first layout, scroll-to-top on navigation, 404 page, image fallbacks, and reduced-motion support.
+- **Responsive & Accessible:** Mobile-first layout, scroll-triggered fade-in animations, scroll-to-top on navigation, 404 page, image fallbacks, keyboard focus styles, and reduced-motion support.
 
 ## Note on Demo Data
 Event listings, speaker profiles, and organizer contact details (phone number, email, and office address) use placeholder/mock data stored in `src/data/events.js` and `src/data/config.js` for demonstration purposes.

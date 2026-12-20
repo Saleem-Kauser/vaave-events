@@ -178,6 +178,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
           id="booking-name"
           name="name"
           type="text"
+          maxLength={80}
           placeholder="e.g. Arun Kumar"
           className={errors.name ? 'input-error' : ''}
           value={formData.name}
@@ -195,6 +196,7 @@ function BookingForm({ event, availableSeats, onBookingComplete }) {
           id="booking-email"
           name="email"
           type="email"
+          maxLength={80}
           placeholder="you@example.com"
           className={errors.email ? 'input-error' : ''}
           value={formData.email}
