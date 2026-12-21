@@ -1,5 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
-import { CATEGORIES, EVENTS } from '../data/events';
+import { CATEGORIES } from '../data/events';
+import { useEvents } from '../hooks/useEvents';
+import PageLoader from '../components/PageLoader';
 import EventCard from '../components/EventCard';
 import '../styles/EventsPage.css';
 
@@ -18,6 +20,7 @@ const SORT_OPTIONS = {
 // Every filter lives in the URL, so a filtered view can be shared or bookmarked
 // and survives a refresh or the browser back button.
 function EventsPage() {
+  const { events: EVENTS, loading, error } = useEvents();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const searchQuery = searchParams.get('q') || '';
@@ -210,7 +213,9 @@ function EventsPage() {
           </div>
         </div>
 
-        {filteredEvents.length > 0 ? (
+        {loading || error ? (
+          <PageLoader error={error} />
+        ) : filteredEvents.length > 0 ? (
           <div className="events-grid">
             {filteredEvents.map((event) => (
               <EventCard key={event.id} event={event} />

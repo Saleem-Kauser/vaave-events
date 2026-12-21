@@ -39,6 +39,11 @@ function Navbar() {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/host-event" className="nav-link" onClick={closeMenu}>
+              Host an Event
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/contact" className="nav-link" onClick={closeMenu}>
               Contact
             </NavLink>

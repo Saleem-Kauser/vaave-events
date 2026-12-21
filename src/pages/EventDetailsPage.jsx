@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { EVENTS } from '../data/events';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEvent } from '../hooks/useEvents';
+import { deleteEvent } from '../services/eventsService';
+import PageLoader from '../components/PageLoader';
 import { buildWhatsAppUrl } from '../data/config';
 import BookingForm from '../components/BookingForm';
 import '../styles/EventDetailsPage.css';
@@ -13,11 +15,14 @@ import ShareButton from '../components/ShareButton';
 
 function EventDetailsPage() {
   const { id } = useParams();
-  const event = EVENTS.find((item) => item.id === id);
+  const navigate = useNavigate();
+  const { event, loading, error } = useEvent(id);
 
   const [bookedSeatsMap, setBookedSeatsMap] = useState(() =>
     safeParse('vaave_booked_seats', {})
   );
+
+  if (loading || error) return <PageLoader error={error} />;
 
   if (!event) {
     return (
@@ -60,7 +65,14 @@ function EventDetailsPage() {
 
   const isPast = isPastEvent(event);
   const isSoldOut = !isPast && availableSeats <= 0;
-  const bookingClosed = isPast || isSoldOut;
+  const isPending = event.status === 'pending';
+  const bookingClosed = isPending || isPast || isSoldOut;
+
+  const handleRemove = async () => {
+    if (!window.confirm('Remove this event from this browser?')) return;
+    await deleteEvent(event.id);
+    navigate('/events');
+  };
 
   const quickWhatsAppMsg = isSoldOut
     ? `Hello, "${event.title}" on ${formattedDate} shows as sold out. Could you add me to the waitlist?`
@@ -109,18 +121,21 @@ function EventDetailsPage() {
             <p>{event.description}</p>
           </section>
 
-          <section className="details-section">
-            <h2>Event Schedule</h2>
-            <ul className="schedule-list">
-              {event.schedule.map((slot, index) => (
-                <li key={index} className="schedule-item">
-                  <span className="schedule-time">{slot.time}</span>
-                  <span className="schedule-topic">{slot.topic}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {event.schedule.length > 0 && (
+            <section className="details-section">
+              <h2>Event Schedule</h2>
+              <ul className="schedule-list">
+                {event.schedule.map((slot, index) => (
+                  <li key={index} className="schedule-item">
+                    <span className="schedule-time">{slot.time}</span>
+                    <span className="schedule-topic">{slot.topic}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
+          {event.speakers.length > 0 && (
           <section className="details-section">
             <h2>Speakers</h2>
             <div className="speakers-grid">
@@ -146,6 +161,7 @@ function EventDetailsPage() {
               })}
             </div>
           </section>
+          )}
 
           <section className="details-section">
             <h2>{event.location === 'Online' ? 'Session Access' : 'Venue & Directions'}</h2>
@@ -193,7 +209,7 @@ function EventDetailsPage() {
 
           {bookingClosed ? (
             <span className="seat-badge closed">
-              {isPast ? 'Event completed' : 'Sold out'}
+              {isPending ? 'Pending review' : isPast ? 'Event completed' : 'Sold out'}
             </span>
           ) : (
             <span className={`seat-badge ${availableSeats <= 20 ? 'low' : ''}`}>
@@ -224,13 +240,17 @@ function EventDetailsPage() {
 
           {bookingClosed ? (
             <div className="booking-closed">
-              <strong>{isPast ? 'Registration closed' : 'This event is sold out'}</strong>
+              <strong>
+                {isPending ? 'Awaiting approval' : isPast ? 'Registration closed' : 'This event is sold out'}
+              </strong>
               <p>
-                {isPast
-                  ? 'This event has already taken place. Browse our upcoming events to find your next session.'
-                  : 'All seats have been booked. Message the organizer to join the waitlist.'}
+                {isPending
+                  ? 'This event was submitted for review. Booking opens once the organizer team approves it.'
+                  : isPast
+                    ? 'This event has already taken place. Browse our upcoming events to find your next session.'
+                    : 'All seats have been booked. Message the organizer to join the waitlist.'}
               </p>
-              {isPast && (
+              {isPast && !isPending && (
                 <Link to="/events" className="directions-btn">
                   View Upcoming Events
                 </Link>
@@ -268,6 +288,12 @@ function EventDetailsPage() {
           >
             {isSoldOut ? 'Join Waitlist on WhatsApp' : 'Enquire on WhatsApp'}
           </a>
+
+          {event.source === 'user' && (
+            <button type="button" className="remove-event-btn" onClick={handleRemove}>
+              Remove this event
+            </button>
+          )}
         </aside>
       </div>
     </div>

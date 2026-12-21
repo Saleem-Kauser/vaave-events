@@ -1,0 +1,134 @@
+.host-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem;
+  align-items: start;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.host-form {
+  background-color: var(--white);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  gap: 1.1rem;
+}
+
+.host-section-title {
+  font-size: 1.1rem;
+  color: var(--navy-900);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--grey-200);
+}
+
+.host-section-title:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+.host-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.host-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.host-form .form-field select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--navy-900);
+  background-color: var(--white);
+}
+
+.host-form .form-field select.input-error {
+  border-color: var(--danger);
+  background-color: #fef2f2;
+}
+
+.host-form textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--grey-500);
+}
+
+.host-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  cursor: pointer;
+}
+
+.host-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--purple-600);
+}
+
+.host-aside {
+  position: sticky;
+  top: 90px;
+  background-color: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.host-aside h3 {
+  margin-bottom: 0.6rem;
+  color: var(--navy-900);
+}
+
+.host-aside ol {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--navy-800);
+}
+
+.host-aside-note {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--grey-500);
+}
+
+.host-demo-note {
+  font-size: 0.82rem;
+  color: var(--grey-500);
+}
+
+.host-layout > .confirmation-card {
+  grid-column: 1 / -1;
+  max-width: 640px;
+}
+
+@media (max-width: 900px) {
+  .host-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .host-aside {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .host-grid,
+  .host-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

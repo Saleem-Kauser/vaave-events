@@ -364,3 +364,20 @@
   background-color: var(--purple-600);
   color: var(--white);
 }
+
+.remove-event-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  background: none;
+  border: 1px solid #fecaca;
+  color: var(--danger);
+  padding: 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-event-btn:hover {
+  background-color: #fef2f2;
+} 

@@ -127,3 +127,18 @@ textarea:focus-visible {
     font-size: 0.84rem;
   }
 }
+/* Page loader (appears only if loading takes more than ~300ms) */
+.page-loading {
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+  color: var(--grey-500);
+  opacity: 0;
+  animation: loaderIn 0.2s ease 0.3s forwards;
+}
+
+@keyframes loaderIn {
+  to {
+    opacity: 1;
+  }
+}

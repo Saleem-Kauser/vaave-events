@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom';
-import { CATEGORIES, EVENTS, TESTIMONIALS } from '../data/events';
+import { CATEGORIES, TESTIMONIALS } from '../data/events';
+import { useEvents } from '../hooks/useEvents';
+import PageLoader from '../components/PageLoader';
 import EventCard from '../components/EventCard';
 import Countdown from '../components/Countdown';
 import { getEventRange, getNextEventInfo } from '../utils/eventTime';
 import '../styles/HomePage.css';
 
 function HomePage() {
-  const featuredEvents = EVENTS.filter((event) => event.featured);
-  const { event: nextEvent, sameTimeCount } = getNextEventInfo(EVENTS);
+  const { events, loading, error } = useEvents();
+
+  if (loading || error) return <PageLoader error={error} />;
+
+  const approvedEvents = events.filter((event) => event.status !== 'pending');
+  const featuredEvents = approvedEvents.filter((event) => event.featured);
+  const { event: nextEvent, sameTimeCount } = getNextEventInfo(events);
   const categoryList = CATEGORIES.filter((cat) => cat !== 'All');
 
   return (
@@ -101,7 +108,7 @@ function HomePage() {
               <div className="highlight-label">Industry Speakers</div>
             </div>
             <div className="highlight-card">
-              <div className="highlight-number">{EVENTS.length}</div>
+              <div className="highlight-number">{approvedEvents.length}</div>
               <div className="highlight-label">Upcoming Programs</div>
             </div>
             <div className="highlight-card">

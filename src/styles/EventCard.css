@@ -56,6 +56,11 @@
   color: #b91c1c;
 }
 
+.event-card-status.pending {
+  background-color: var(--purple-100);
+  color: var(--purple-700);
+}
+
 .event-card-status.past {
   background-color: var(--grey-200);
   color: var(--grey-700);

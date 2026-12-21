@@ -31,6 +31,7 @@ export function isPastEvent(event, now = new Date()) {
 
 // Returns { type, label } for the badge to show, or null when nothing special applies.
 export function getEventStatus(event, availableSeats, now = new Date()) {
+  if (event.status === 'pending') return { type: 'pending', label: 'Pending review' };
   if (isPastEvent(event, now)) return { type: 'past', label: 'Completed' };
   if (availableSeats <= 0) return { type: 'soldout', label: 'Sold Out' };
   if (availableSeats <= LOW_SEATS_THRESHOLD) {
@@ -46,7 +47,7 @@ export function getEventStatus(event, availableSeats, now = new Date()) {
 // start at exactly the same moment. Ties are broken by: featured first, then more seats left.
 export function getNextEventInfo(events, now = new Date()) {
   const upcoming = events
-    .filter((event) => !isPastEvent(event, now))
+    .filter((event) => event.status !== 'pending' && !isPastEvent(event, now))
     .sort((a, b) => {
       const byStart = getEventRange(a).start - getEventRange(b).start;
       if (byStart !== 0) return byStart;
